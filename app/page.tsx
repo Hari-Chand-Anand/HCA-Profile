@@ -27,9 +27,9 @@ export default function HomePage() {
           {brands.map((brand, index) => (
             <div
               key={brand.id}
-              className={index === 0 ? "md:col-span-2 md:mx-auto md:w-[calc(50%-0.625rem)]" : ""}
+              className={index === 0 ? "md:col-span-2" : ""}
             >
-              <BrandCard brand={brand} index={index} />
+              <BrandCard brand={brand} index={index} featured={index === 0} />
             </div>
           ))}
         </div>
