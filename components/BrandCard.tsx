@@ -21,14 +21,21 @@ export function BrandCard({ brand, index }: BrandCardProps) {
   return (
     <article
       className={[
-        "glass-card rounded-[32px] border border-white/70 px-6 py-7 opacity-0 shadow-card transition-all duration-300",
-        "hover:-translate-y-1 hover:shadow-cardHover sm:px-8 sm:py-8",
+        "glass-card flex h-full flex-col rounded-lg border border-white/90 px-5 py-6 opacity-0 shadow-card transition-all duration-300",
+        "hover:-translate-y-1 hover:border-slate-200 hover:shadow-cardHover sm:px-7 sm:py-7",
         "animate-fade-up",
         delayClass,
       ].join(" ")}
     >
+      <div className="mb-5 flex items-center justify-between">
+        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400">
+          0{index + 1}
+        </span>
+        <span className="h-px w-10 bg-slate-200" />
+      </div>
+
       <div className="flex flex-col items-center text-center">
-        <div className="flex min-h-[88px] w-full max-w-[220px] items-center justify-center rounded-[24px] border border-white/80 bg-white/92 px-5 py-4 shadow-sm shadow-slate-200/40 sm:max-w-[240px]">
+        <div className="flex min-h-[82px] w-full max-w-[220px] items-center justify-center rounded-md border border-slate-100 bg-white px-5 py-4 shadow-sm shadow-slate-200/50 sm:max-w-[240px]">
           {brand.logoUrl ? (
             <img
               src={brand.logoUrl}
@@ -42,7 +49,7 @@ export function BrandCard({ brand, index }: BrandCardProps) {
         </div>
 
         <div className="mt-5 flex w-full flex-col items-center">
-          <h2 className="max-w-[16ch] text-[2rem] font-semibold leading-[1.08] tracking-tight text-ink sm:text-[2.15rem]">
+          <h2 className="max-w-[16ch] text-[1.65rem] font-bold leading-[1.12] tracking-tight text-slate-950 sm:text-[1.8rem]">
             {brand.name}
           </h2>
         </div>
@@ -50,7 +57,7 @@ export function BrandCard({ brand, index }: BrandCardProps) {
 
       <div className="mx-auto mt-7 h-px w-full max-w-[420px] bg-gradient-to-r from-transparent via-slate-200/95 to-transparent" />
 
-      <div className="mx-auto mt-7 grid w-full max-w-[420px] grid-cols-2 gap-3 sm:gap-4">
+      <div className="mx-auto mt-auto grid w-full max-w-[420px] grid-cols-1 gap-3 pt-7 min-[280px]:grid-cols-2 sm:gap-4">
         {brand.platforms.map((platform) => (
           <SocialLink key={`${brand.id}-${platform.name}`} brandId={brand.id} platform={platform} />
         ))}
